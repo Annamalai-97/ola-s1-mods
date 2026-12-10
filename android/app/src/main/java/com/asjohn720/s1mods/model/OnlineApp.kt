@@ -16,19 +16,7 @@ data class OnlineApp(
 )
 
 object OnlineAppCatalog {
-    val carPlayApp = OnlineApp(
-        id = "openplay_carplay",
-        displayName = "OpenPlay",
-        packageName = "com.asjohn720.openplay",
-        downloadUrl = "https://storage.googleapis.com/publish-apk/openplay-olas1-release.apk",
-        fileName = "openplay-olas1-release.apk",
-        description = "Phone-projection mod for the S1 display (CarPlay-compatible). Fork of DiPlay. 'CarPlay' is a trademark of Apple Inc.; not affiliated.",
-        sizeText = "18.2 MB",
-        tag = "Projection"
-    )
-
     val apps = listOf(
-        carPlayApp,
         OnlineApp(
             id = "firefox_focus",
             displayName = "Firefox Focus",

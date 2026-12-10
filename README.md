@@ -7,7 +7,7 @@
 [![Safety](https://img.shields.io/badge/Safety-100%25%20In--Memory%20RAM%20Mount-blueviolet.svg)](#safety-reversibility--zero-flash-modification)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-An automated, one-click standalone Android application to enable wireless ADB, configure **Floating Touch Navigation (Back, Home, Settings)** and **Music Player** on MoveOS-powered infotainment units running **MoveOS 4.0.5 and above**.
+An automated, one-click standalone Android application to enable wireless ADB and configure **SmartBall** floating touch navigation (Back, Home, Settings) on MoveOS-powered infotainment units running **MoveOS 4.0.5 and above**.
 
 Zero soldering, zero flash partition writes, and 100% reversible with a single vehicle restart.
 
@@ -38,7 +38,7 @@ All trademarks, product names, and brand references belong to their respective o
 3. Install and open the **S1Mods** APK from **Releases** (or build from [`android/`](android/)) on your phone.
 4. Tap **Scan** *(allow Location permission when prompted — Android requires this to scan local devices)*. If auto-scan is blocked by your phone's security, copy the scooter's **MAC or IP** from **Hotspot > Connected Devices** and paste it via the **Edit (✏️)** button.
 5. Ensure the scooter's **side stand is UP** and screen is awake.
-6. Tap **1-CLICK AUTOMATED SETUP** — within seconds, navigation controls and music mod are installed!
+6. Tap **1-CLICK AUTOMATED SETUP** — within seconds, SmartBall floating navigation is installed!
 
 ---
 
@@ -60,13 +60,12 @@ Watch the modded infotainment interface and floating touch navigation running li
 
 ## ✨ Key Features
 
-* 📲 **All-in-One Android App (`S1Mods`):** Complete standalone Android application to auto-detect your scooter over a phone hotspot, authorize wireless ADB, install bundled mod APKs, capture screenshots, and open settings directly from your phone — **zero PC required!** Source located in [`android/`](android/).
+* 📲 **All-in-One Android App (`S1Mods`):** Complete standalone Android application to auto-detect your scooter over a phone hotspot, authorize wireless ADB, install SmartBall and custom APKs, capture screenshots, and open settings directly from your phone — **zero PC required!** Source located in [`android/`](android/).
 * 🔍 **Zero-Config Auto-Discovery & Hotspot Helper:** Automatically scans IPv6 link-local multicast and local hotspot subnets. Includes an instant MAC-to-IPv6 converter using SLAAC EUI-64 standards.
 * 🛡️ **Zero Power-Manager Tampering (Safe Auto-Lock):** Does **NOT** alter the system power manager or force persistent stay-on. Your scooter's built-in auto-lock and anti-theft security remain 100% untouched.
 * 🛡️ **Safe & Reversible In-Memory ADB Authorization:** Authorizes ADB over TCP port 5555 using a temporary RAM bind-mount (`mount --bind`). No system, vendor, or boot partitions are ever modified.
 * 📱 **Floating Touch Navigation Controls:** Installs **SmartBall** to provide essential touch buttons (Back, Home, Settings) directly on the infotainment display.
-* 🎵 **Offline & Streaming Music Player:** Installs **Music Mod**, giving you ad-free music playback directly from the dash.
-* 📦 **Pre-Bundled Local APKs:** App packages are pre-bundled in `android/app/src/main/assets/` (`smartball-latest.apk`, `musicmod-release.apk`, and `com.asjohn720.androidauto.apk`) for instant, offline installation with zero external dependencies.
+* 📦 **Pre-Bundled SmartBall APK:** `smartball-latest.apk` is pre-bundled in `android/app/src/main/assets/` for instant, offline installation. Additional apps can be sideloaded via **Custom APK** or downloaded from Releases.
 * 🛠️ **Automated Permission Grants:** Grants `SYSTEM_ALERT_WINDOW` (overlay), `WRITE_SETTINGS`, and Android Accessibility Services via ADB without manual prompt tapping.
 * 🎯 **1-Click Execution:** Run directly from the S1Mods Android App.
 
@@ -93,7 +92,7 @@ Watch the modded infotainment interface and floating touch navigation running li
 
 | MoveOS Release | Compatibility | Notes |
 | :--- | :--- | :--- |
-| **MoveOS 5.x** | ✅ **Fully Supported** | Verified with in-memory ADB authorization, Floating Touch Navigation (SmartBall), Music Mod, and projection. |
+| **MoveOS 5.x** | ✅ **Fully Supported** | Verified with in-memory ADB authorization, Floating Touch Navigation (SmartBall), and custom APK sideloading. |
 | **MoveOS 4.0.5+** (4.0.5, 4.1.x, etc.) | ✅ **Fully Supported** | Baseline supported firmware version for all S1Mods features. |
 | **MoveOS 4.0.0 – 4.0.4** | ❌ **Not Supported** | Early MoveOS 4 builds lack required diagnostics/overlay stability. Update your scooter to MoveOS 4.0.5 or above. |
 | **MoveOS 2.x & 3.x** | ❌ **Not Supported** | Legacy firmware interfaces and older partition layouts are incompatible. |
@@ -143,7 +142,6 @@ The budget **Ola S1 X** series uses a conventional non-touch digital instrument 
 ola-s1-mods/
 ├── android/               # S1Mods Standalone Android Application
 ├── .gitignore             # Standard Git ignore rules
-├── CHANGELOG.md           # Version release notes
 ├── LICENSE                # GNU GPLv3 License with research & safety disclaimer
 └── README.md              # Project documentation & user guide
 ```
@@ -161,15 +159,11 @@ ola-s1-mods/
 
 * **Dev Vikram Singh ([@itsmobsys](https://github.com/itsmobsys))** — Core reverse-engineering research on the Ola S1 `wifican` diagnostics gRPC protocol and the `scootermode`/ADB-key authorization technique in the [`ola-s1-rea`](https://github.com/itsmobsys/ola-s1-rea) project.
 * **Special thanks — Axiom ([pitzel/axiom](https://codeberg.org/pitzel/axiom), Apache-2.0)** 🤝 — for its open diagnostic, CAN telemetry and fault-detection research on Ola scooters.
-* **Lelonio** — [Square](https://github.com/Lelonio/Square), the music player the bundled Music Mod is a fork of.
-* **shihabal3amri** — [DiPlay](https://github.com/shihabal3amri/DiPlay), the projection app that OpenPlay is a fork of.
 * The Android and automotive reverse engineering community.
 
-> bundled/downloadable apps (Music Mod, Android Auto, OpenPlay) are distributed under the license of their upstream projects, with their `LICENSE`/`NOTICE` preserved.
+> Downloadable third-party apps (such as Firefox Focus) are distributed under the license of their upstream projects, with their `LICENSE`/`NOTICE` preserved.
 >
 > **Important — SmartBall APK (`android/app/src/main/assets/smartball-latest.apk`):** This APK is **closed-source** and is **not** covered by the GPLv3 license of this repository. Anyone using, forking, or redistributing this repository must use the bundled `smartball-latest.apk` **strictly as-is, without any modification, patching, decompilation, or tampering**.
->
-> *"CarPlay"* is a trademark of Apple Inc.; *"Android Auto"* of Google LLC — used only to describe compatibility, with no affiliation.
 
 ---
 
@@ -180,8 +174,6 @@ ola-s1-mods/
 > This repository and application are an independent, non-commercial, educational utility developed by independent software enthusiasts. This project is **NOT** affiliated, associated, authorized, endorsed by, or in any way officially connected with **Ola Electric Mobility Ltd.**, **ANI Technologies Pvt. Ltd.**, or any of their subsidiaries or affiliates.
 > 
 > *"Ola"*, *"Ola Electric"* and *"MoveOS"* are trademarks of Ola Electric Mobility Ltd. *"S1"*, *"S1 Pro"*, *"S1 Air"*, *"S1 X"*, and other model names are product designations used only descriptively to indicate compatibility — no claim of trademark ownership is made over them by Ola or by this project. Any reference to these names within this repository, documentation, or application is strictly descriptive and nominative fair use (in accordance with Section 30 of the Indian Trade Marks Act, 1999).
-> 
-> *"CarPlay"* is a trademark of Apple Inc.; *"Android Auto"* is a trademark of Google LLC — referenced solely to describe projection compatibility, with no affiliation or endorsement.
 > 
 > The developers assume no liability for the use or misuse of this software. Modifying your scooter may void its warranty. Use at your own discretion and risk.
 

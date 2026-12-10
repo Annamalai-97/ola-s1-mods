@@ -36,22 +36,6 @@ enum class ModApp(
         packageName = "com.asjohn720.smartball",
         isMandatory = true,
         description = "Floating nav buttons"
-    ),
-    ANDROID_AUTO(
-        id = "android_auto",
-        displayName = "Android Auto",
-        assetFileName = "com.asjohn720.androidauto.apk",
-        packageName = "com.asjohn720.androidauto",
-        isMandatory = false,
-        description = "Maps, music and calls"
-    ),
-    MUSIC(
-        id = "music",
-        displayName = "Music Mod",
-        assetFileName = "musicmod-release.apk",
-        packageName = "com.asjohn720.musicmod",
-        isMandatory = false,
-        description = "Ad-free music"
     )
 }
 
@@ -242,12 +226,6 @@ class ScooterManager(private val context: Context) {
                 log("[+] SmartBall permissions granted & initialized.")
             }
 
-            if (selectedApps.contains(ModApp.ANDROID_AUTO)) {
-                log("[*] Configuring Android Auto permissions (Microphone, Location, Overlay, Storage)...")
-                adbManager.grantAndroidAutoPermissions()
-                log("[+] Android Auto permissions granted.")
-            }
-
             // Step 5: Finalize & Return to Home
             currentStep.value = SetupStep.FINALIZE_HOME
             log("\n[5/5] Returning vehicle to Dashboard Home...")
@@ -353,18 +331,6 @@ class ScooterManager(private val context: Context) {
                 log("[*] Configuring SmartBall overlay & permissions...")
                 adbManager.grantBallPermissions()
                 log("[+] SmartBall permissions configured.")
-            }
-            ModApp.ANDROID_AUTO -> {
-                log("[*] Configuring Android Auto permissions...")
-                adbManager.grantAndroidAutoPermissions()
-                log("[+] Android Auto permissions configured.")
-            }
-            ModApp.MUSIC -> {
-                log("[*] Configuring Music Mod permissions...")
-                try {
-                    adbManager.shell("pm grant ${app.packageName} android.permission.READ_EXTERNAL_STORAGE")
-                } catch (_: Exception) {}
-                log("[+] Music Mod configured.")
             }
         }
         log("[+] ${app.displayName} installed and configured successfully!")
